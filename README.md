@@ -68,7 +68,7 @@ AI-помощник для поиска работы и подготовки о�
 
 **Stack:** Python · FastAPI · PostgreSQL · Redis · Docker · LLM
 
-👉 [View project](https://github.com/Alexsey111/...)
+👉  [View project](https://github.com/Alexsey111/career-copilot)
 
 ---
 
@@ -89,7 +89,7 @@ Telegram-бот для консультаций по Гражданскому к
 
 **Stack:** Python · aiogram · ChromaDB · BM25 · Redis · OpenAI API
 
-👉 [View project](https://github.com/Alexsey111/bot_for_legal_consultations)
+👉  [View project](https://github.com/Alexsey111/bot_for_legal_consultations)
 
 ---
 

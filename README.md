@@ -1,307 +1,117 @@
-# 👋 Hi, I'm Alexsey
+# Алексей Перминов
 
-### AI Developer · Prompt Engineer · AI Automation · Vibe Coder
+**Автоматизация процессов на LLM · приёмка автоматизированных систем**
 
-Создаю AI-приложения, интеллектуальных ботов и автоматизации
-с использованием LLM, Prompt Engineering и AI-assisted development.
+Строю автоматизацию, в которой решение принимает детерминированная логика, а языковая модель —
+исполнитель: извлекает данные, классифицирует, пишет черновик. И проверяю такие системы:
+тест-план по спецификации, эталонные наборы, дефекты с воспроизведением, честный раздел
+«что не проверено».
 
-Мой подход — не просто использовать готовую LLM, а строить вокруг неё
-работающие системы: поиск и обработка данных, RAG, AI-агенты,
-автоматизация бизнес-процессов, API-интеграции и пользовательские интерфейсы.
+Два направления, которые я совмещаю:
 
----
-
-## 🚀 What I Do
-
-- 🤖 AI Application Development
-- 🧠 Prompt Engineering
-- ⚡ Vibe Coding / AI-assisted Development
-- 🔄 AI Automation
-- 🧩 LLM Applications
-- 📚 RAG & Vector Search
-- 🤝 AI Agents & Orchestration
-- 🔗 API & LLM Integrations
-- 💬 Telegram AI Bots
-- 🐍 Python Backend Development
+- **автоматизация** — процесс целиком: вход, разбор, правила, аудит, эскалация человеку;
+- **проверка автоматизированных систем** — что система делает на границах, при сбое модели
+  и там, где README расходится с кодом.
 
 ---
 
-## 🛠️ Tech Stack
+## Избранные проекты
 
-### AI / LLM
+### AI Freelance Copilot — ядро автоматизации разбора заказов
 
-`OpenAI API` `DeepSeek API` `GigaChat`
-`Prompt Engineering` `RAG`
-`Embeddings` `Vector Search`
+Автоматизирует то, что вручную занимает 8 минут на заказ: разбор фриланс-заказов против профиля
+исполнителя. Модель отдаёт строгий JSON, решение принимают правила ядра, спорное уходит человеку
+с причиной.
 
-### AI Systems
+- прогон 20 заказов: 38–43 с, решения 8 / 4 / 8 (откликаться / на проверку / пропуск), 1,37 ₽;
+- 128 тестов, покрытие `app/` 96 %, линтер чист;
+- бюджетные правила стоят первыми: ниже минимума профиля — отказ, выше 500 000 ₽ — на проверку,
+  потому что это почти всегда ошибка ввода цены, а не реальный бюджет;
+- очередь ручной проверки с причиной по каждому заказу: «модель решила» ответом не считается.
 
-`AI Agents` `MCP` `LLM Orchestration`
-`BM25` `ChromaDB` `pgvector`
+**Стек:** Python · FastAPI · Pydantic · SQLAlchemy · SQLite · OpenAI API · pytest · Docker
 
-### Development
-
-`Python` `FastAPI` `SQLAlchemy`
-`PostgreSQL` `Redis` `Docker` `Git`
-
-### Bots & Integrations
-
-`aiogram` `REST API` `Webhooks`
-
-### AI-assisted Development
-
-`Claude Code` `Codex` `Cursor`
-`Vibe Coding`
+👉 [AI_Freelance_Copilot](https://github.com/Alexsey111/AI_Freelance_Copilot)
 
 ---
 
-# ⭐ Selected Projects
+### openclaw-orders-agent — агент-оператор поверх ядра
 
-## 🧑‍💼 Career Copilot
+CLI-агент и два workflow в n8n над тем же ядром. Смысл — показать, что автоматизация не завязана
+на инструмент.
 
-**AI Career Assistant for Job Search**
+- один и тот же разбор через Python-скрипт (38–43 с) и через n8n (41,5 с) даёт одинаковые 8 / 4 / 8:
+  логика живёт в ядре, а не в узлах workflow;
+- приём заказа по вебхуку: 200 с решением и черновиком, 422 на битый заказ, 502 при падении разбора,
+  2,8 с на заказ (замер);
+- найденные при приёмке дефекты разобраны в `qa-llm-acceptance` — с карточками и воспроизведением.
 
-AI-копилот для соискателя, который автоматизирует подготовку
-к отклику на вакансию.
+**Стек:** Python · n8n (Docker) · REST API · SQLite · curl-сценарии
 
-### What it does
-
-- 📄 импорт и анализ резюме;
-- 👤 формирование профиля кандидата и банка достижений;
-- 🔍 анализ вакансий;
-- 🎯 сопоставление требований вакансии с опытом кандидата;
-- 📝 создание адаптированного ATS-совместимого резюме;
-- ✉️ генерация сопроводительных писем;
-- 📊 проверка документов;
-- 🎤 подготовка к собеседованию;
-- 📋 отслеживание откликов.
-
-Проект использует сочетание детерминированной логики и LLM:
-структурированный анализ выполняется алгоритмами, а LLM используется
-там, где требуется генерация и улучшение естественного языка.
-
-**Stack:** Python · FastAPI · PostgreSQL · Redis · SQLAlchemy · Docker · LLM
-
-👉 [View project](https://github.com/Alexsey111/career-copilot)
+👉 [openclaw-orders-agent](https://github.com/Alexsey111/openclaw-orders-agent)
 
 ---
 
-## ⚖️ Legal Consultation Bot
+### qa-llm-acceptance — приёмка AI-систем
 
-**RAG-powered Telegram Bot**
+Проверка восьми проектов по спецификации: тест-планы, эталонные наборы, журнал дефектов.
 
-Telegram-бот для юридических консультаций по Гражданскому кодексу РФ.
+- 21 карточка дефекта: 16 закрыто, 2 частично, 3 открыто — открытые перечислены, а не спрятаны;
+- legal-bot: тесты 46 passed / 1 failed → 99 passed / 0 failed, эталонные кейсы 7/13 → 13/13,
+  hit@5 поиска 0/6 → 6/6;
+- правило «сначала воспроизведи, потом заводи карточку»: две находки отброшены как артефакт сканера;
+- в каждом прогоне есть раздел «что не проверено» — без него отчёт создаёт ложное покрытие.
 
-Система не полагается только на знания LLM:
-перед генерацией ответа выполняется поиск релевантных статей
-в базе знаний.
+**Стек:** pytest · тест-планы · YAML-эталоны · отчёты с числами до/после
 
-### Key features
-
-- 📚 база знаний на основе ГК РФ;
-- 🔎 гибридный поиск;
-- 🔢 прямой поиск по номеру статьи;
-- 🔍 BM25 full-text search;
-- 🧠 Vector Search;
-- 🗄️ ChromaDB;
-- 🤖 генерация ответа через OpenAI API;
-- 💬 Telegram interface.
-
-Гибридный поиск объединяет точный поиск по статьям, BM25
-и семантический поиск по embeddings.
-
-**Stack:** Python · aiogram · OpenAI API · ChromaDB · BM25 · Embeddings
-
-👉 [View project](https://github.com/Alexsey111/bot_for_legal_consultations)
+👉 [qa-llm-acceptance](https://github.com/Alexsey111/qa-llm-acceptance)
 
 ---
 
-## 🎙️ Transcription Service
+### llm-process-automation — движок автоматизации с контролем качества
 
-**Agentic System for Audio & Video Processing**
+Один engine, два бизнес-кейса: извлечение полей из финансовых документов и триаж страховых
+заявлений.
 
-Агентная система для транскрибации и структурирования
-разнородного аудио/видео контента в готовый к редактуре текст.
+- LLM → строгая Pydantic-схема → детерминированные правила → действие или эскалация человеку;
+- 38 тестов, включая попытку prompt injection в тексте документа;
+- аудит: вход, сырой ответ модели, валидированный результат, причина эскалации.
 
-Архитектура построена вокруг LLM-оркестратора и MCP
-и состоит из набора специализированных сервисов.
+**Стек:** Python · FastAPI · Pydantic · SQLite · DeepSeek API · pytest
 
-### Key features
-
-- 🎧 обработка аудио и видео;
-- 📝 транскрибация;
-- 👥 диаризация;
-- 🧠 LLM post-processing;
-- 🤖 LLM orchestration;
-- 🔌 MCP integration;
-- 🧩 микросервисный pipeline;
-- 💬 Telegram frontend;
-- 🌐 Web frontend;
-- 🧪 E2E и contract tests.
-
-Проект также содержит AI-assisted development infrastructure:
-
-- `.claude/skills/`;
-- `.claude/agents/`;
-- `CLAUDE.md`;
-- специализированные субагенты;
-- архитектурную документацию.
-
-**Stack:** Python · FastAPI · Redis Streams · MCP · LLM · Docker · Telegram
-
-👉 [View project](https://github.com/Alexsey111/transcription_service)
+👉 [llm-process-automation](https://github.com/Alexsey111/llm-process-automation)
 
 ---
 
-## 👁️ FaceID Core
+## Как я проверяю автоматизированные системы
 
-**AI Face Recognition & Liveness Service**
-
-Backend-сервис распознавания лиц для систем контроля физического доступа.
-
-Сервис выполняет полный pipeline биометрической проверки:
-
-`Face Detection → Quality Check → Liveness → Embedding → Vector Search → Decision`
-
-### Key features
-
-- 👤 face detection;
-- 🔎 face recognition;
-- 🧠 face embeddings;
-- 🛡️ liveness detection;
-- 🎯 quality gate;
-- 🔐 encrypted biometric embeddings;
-- 🔍 vector similarity search;
-- ⚡ asynchronous processing;
-- 📡 HTTP API;
-- 🐳 Docker deployment;
-- 📊 monitoring and evaluation.
-
-Сервис возвращает структурированный результат:
-
-`match` · `no_match` · `low_confidence` · `spoof_detected` · `quality_reject`
-
-**Stack:** Python · FastAPI · InsightFace · ONNX · PostgreSQL · pgvector · Redis · MinIO · Docker
-
-👉 [View project](https://github.com/Alexsey111/faceid-core)
+1. Ожидаемый результат берётся из спецификации и корпуса, а не из поведения кода — иначе тест
+   проверяет код кодом.
+2. Каждый дефект — с воспроизведением: вход, шаги, наблюдаемое, ожидаемое, приоритет P0–P3.
+3. Цифры до и после исправления, а не «стало лучше».
+4. Раздел «что не проверено» обязателен.
+5. Расхождение README с фактом считается дефектом, а не косметикой: человеку показывают именно
+   README.
 
 ---
 
-## 🔄 AI Triage Service
+## Другие проекты
 
-**LLM-powered Business Process Automation**
-
-MVP-сервис первичной обработки обращений.
-
-LLM автоматически определяет категорию обращения,
-создаёт черновик ответа и передаёт сомнительные случаи оператору.
-
-### Workflow
-
-`Incoming Request`
-→ `Classification`
-→ `Confidence Check`
-→ `Draft Reply`
-→ `Human Escalation`
-
-### Key features
-
-- 🏷️ классификация обращений;
-- ✍️ генерация черновика ответа;
-- 📊 confidence scoring;
-- 👨‍💼 human escalation;
-- 💾 история обращений;
-- 🛡️ rate limiting;
-- 🔁 LLM fallback;
-- 🌐 REST API;
-- 🐳 Docker deployment.
-
-**Stack:** Python · FastAPI · DeepSeek API · SQLite · Docker
-
-👉 [View project](https://github.com/Alexsey111/AI-service-for-processing-requests)
+`transcription_service` — агентная транскрибация аудио и видео (MCP, микросервисный pipeline, E2E
+и contract-тесты) · `faceid-core` — распознавание лиц с liveness и quality gate · `career-copilot` —
+AI-копилот соискателя · `AI-service-for-processing-requests` — триаж обращений с эскалацией оператору
 
 ---
 
-# 🧠 My Approach
+## Стек
 
-Я рассматриваю LLM как часть системы, а не как замену всей
-бизнес-логике.
-
-Мой рабочий подход:
-
-**1. Problem Analysis**
-
-Определение задачи, ограничений и ожидаемого результата.
-
-↓
-
-**2. AI Workflow**
-
-Определение, где действительно нужен LLM,
-а где надёжнее использовать обычную программную логику.
-
-↓
-
-**3. Prompt Engineering**
-
-Проектирование промптов, контекста и формата результата.
-
-↓
-
-**4. Vibe Coding**
-
-Использование AI-инструментов для ускорения разработки,
-рефакторинга, тестирования и документирования.
-
-↓
-
-**5. Automation**
-
-Превращение отдельных операций в воспроизводимый workflow.
-
-↓
-
-**6. Testing & Validation**
-
-Проверка поведения системы, обработка ошибок и edge cases.
-
-↓
-
-**7. Documentation**
-
-Документирование архитектуры, запуска и принципов работы.
+`Python` `FastAPI` `Pydantic` `SQLAlchemy` `SQLite` `PostgreSQL` `Docker` `n8n` `REST API`
+`OpenAI API` `DeepSeek API` `aiogram` `pytest`
 
 ---
 
-# 🎯 Current Focus
+## Контакты
 
-Сейчас развиваюсь в направлениях:
+**GitHub:** [Alexsey111](https://github.com/Alexsey111) · **Telegram:** [@AlexPerm72](https://t.me/AlexPerm72)
 
-- AI Development
-- Prompt Engineering
-- AI Automation
-- Vibe Coding
-- LLM Applications
-- AI Agents
-- RAG Systems
-- MCP
-- AI-powered Productivity Tools
-
----
-
-# 📌 Philosophy
-
-> **AI should solve a problem, not just generate text.**
-
-Создаю решения, в которых LLM является частью полноценного
-workflow: от получения входных данных до проверенного результата.
-
----
-
-# 📫 Contact
-
-**GitHub:** [Alexsey111](https://github.com/Alexsey111)
-
-**Telegram:** [@AlexPerm72](https://t.me/AlexPerm72)
-
-
+Открыт к работе: автоматизация процессов на LLM, приёмка и сопровождение AI-систем, внедрение.
